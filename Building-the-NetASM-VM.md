@@ -1,3 +1,25 @@
+## Running VM using Vagrant
+
+You can use `vagrant` to quickly spin up a VM. [`Vagrantfile`](https://github.com/NetASM/NetASM-python/blob/master/Vagrantfile) and [provision scripts](https://github.com/NetASM/NetASM-python/tree/master/setup) are provided in the Github repository.
+
+* Starting the VM
+``` bash
+$ cd <repository root directory>
+$ vagrant up
+```
+
+* Logging in to the VM
+``` bash
+$ cd <repository root directory>
+$ vagrant ssh
+```
+
+For more information on how to use `vagrant`, visit https://docs.vagrantup.com.
+
+### OR
+
+## Manually setting up the VM
+
 Instructions for creating a NetASM VM from the Mininet VM using VirualBox
 
 * Download Ubuntu Server 14.04.2 LTS image from http://www.ubuntu.com/download/server
