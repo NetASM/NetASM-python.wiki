@@ -4,13 +4,13 @@ You can use `vagrant` to quickly spin up a VM. [`Vagrantfile`](https://github.co
 
 * Starting the VM
 ``` bash
-$ cd <repository root directory>
+$ cd <repository's root directory>
 $ vagrant up
 ```
 
 * Logging in to the VM
 ``` bash
-$ cd <repository root directory>
+$ cd <repository's root directory>
 $ vagrant ssh
 ```
 
