@@ -20,7 +20,7 @@ For more information on how to use `vagrant`, visit https://docs.vagrantup.com.
 
 ## Manually setting up the VM
 
-Instructions for creating a NetASM VM from the Mininet VM using VirualBox
+Instructions for creating a NetASM VM using VirtualBox
 
 * Download Ubuntu Server 14.04.2 LTS image from http://www.ubuntu.com/download/server
 
