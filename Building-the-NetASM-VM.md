@@ -86,8 +86,8 @@ Instructions for creating a NetASM VM using VirtualBox
 
 * Add NetASM to PATH and PYTHONPATH environment variables
     ``` bash
-    $ echo 'export PATH=$PATH:$HOME/netasm' >> ~/.bash_profile
-    $ echo 'export PYTHONPATH=$PYTHONPATH:$HOME/netasm' >> ~/.bash_profile
+    $ echo 'export PATH=$PATH:$HOME/netasm' >> ~/.profile
+    $ echo 'export PYTHONPATH=$PYTHONPATH:$HOME/netasm' >> ~/.profile
     ```
 
 * Create `sudopy` alias
