@@ -78,7 +78,7 @@ $ ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-table-entry sw1 params_tab
 
 > Note: (a) `outport_bitmap` as obvious from its name is a bitmap, so, specifying the value 2 actually means 10 (in bits). Where bit:1, if set, sends packets to port 2. (b) When writing flow rules like this `{'eth_src':(0x000000000001,0xFFFFFFFFFFFF)}`, it shouldn't have any space, otherwise, it will cause an error. The 0xFFFFFFFFFFFF is the mask.
 
-Now, to test if a packet having a source MAC address `00:00:00:00:00:01` is actually forwarded to port `2`, let's start `tcpdump` on both `veth2` and `veth4` interfaces, in a new terminal.
+Now, to test if a packet having a source MAC address `00:00:00:00:00:01` is actually forwarded to port `2`, let's start `tcpdump` on both `veth2` and `veth4` interfaces in separate terminals.
 
 [Terminal A]
 ``` bash 
