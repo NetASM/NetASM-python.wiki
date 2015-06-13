@@ -16,7 +16,7 @@ This will start the NetASM datapath using a [`Hub`](https://github.com/NetASM/Ne
 > * `--policy="netasm.examples.netasm.standalone.hub"` is the policy (or NetASM program) that will be used by the datapath.
 > * `--standalone` runs the datapath without any control channel (or controller) support.
 
-However, we can't do anything useful with this switch. We need to assign some ports to the switch so that we can actually pass packets through it. To do so, we will use the `--ports` argument. We will first create some virtual ethernet (`veth`) ports and assign them to the datapath.
+However, we can't do anything useful with this switch. We need to assign some ports to the switch so that we can actually send packets through it. To do so, we will use the `--ports` argument. We will first create some virtual ethernet (`veth`) ports and assign them to the datapath.
 
 ``` bash
 $ cd ~/netasm/tools
