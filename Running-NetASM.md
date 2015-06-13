@@ -78,3 +78,4 @@ cd ~/netasm/tools
 sudo ./veth_teardown.sh 3
 ```
 
+### Next: [Writing a NetASM Program](Writing-a-NetASM-Program)
