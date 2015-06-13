@@ -45,7 +45,7 @@ $ sudo tcpdump -i veth2
 $ sudo tcpdump -i veth4
 ```
 
-On another terminal, run `ping`.
+In another terminal, run `ping`.
 
 ``` bash
 $ ping -I veth0 10.0.0.1
