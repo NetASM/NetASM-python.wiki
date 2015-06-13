@@ -91,4 +91,4 @@ h1 h2
 *** Done
 ```
 
-##### Previous: [Running NetASM](Running-NetASM) / Next: []()
+##### Previous: [Configuring NetASM Switch from Command Line](Configuring-NetASM-Switch-from-Command-Line) / Next: []()
