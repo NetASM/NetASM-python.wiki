@@ -33,7 +33,7 @@ $ sudopy python /home/vagrant/pox/pox.py --no-openflow netasm.back_ends.soft_swi
 
 To test whether the datapath is actually operating like a Hub, we will run ping on `veth0`, and listen on ports `veth2` and `veth4`. We should receive packets on both `veth2` and `veth4`. 
 
-Run `tcpdump` on two new terminals.
+Run `tcpdump` in two new terminals.
 
 [Terminal A]
 ``` bash
