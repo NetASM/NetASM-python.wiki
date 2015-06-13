@@ -69,7 +69,7 @@ However, it will halt at one point asking you to run a python script for launchi
 $ sudopy python /home/vagrant/pox/pox.py --no-openflow netasm.back_ends.soft_switch.datapath --standalone --address=127.0.0.1 --port=6633 --dpid=0000000000000001 --policy=netasm.examples.netasm.standalone.hub --ports=s1-eth1,s1-eth2 --ctl_port=7791
 ```
 
-After running this, go back to previous terminal where Mininet was running and press Enter. This will resume Mininet which, after setting up the virtual network, will run `net.pingAll()` and terminate.
+After running this, go back to the previous terminal where Mininet was running and press Enter. This will resume Mininet which, after setting up the virtual network, will run `net.pingAll()` and terminate.
 
 ``` bash
 *** Starting controller
