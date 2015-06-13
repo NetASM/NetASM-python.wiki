@@ -20,7 +20,7 @@ $ sudopy python /home/vagrant/pox/pox.py --no-openflow netasm.back_ends.soft_swi
 In a new terminal, run the following command.
 
 ``` bash
-$ ./pox/pox.py --no-openflow datapaths.ctl --cmd=show
+$ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd=show
 ```
 
 This will show the list of current ports assigned to the switch. At this moment, we haven't assigned any ports, so the list will be empty.
@@ -33,9 +33,9 @@ INFO:ctl:Switch sw1
 Now, assign ports to the switch.
 
 ``` bash
-$ ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port veth1"
-$ ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port veth3"
-$ ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port veth5"
+$ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port veth1"
+$ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port veth3"
+$ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port veth5"
 ```
 
 If we run the `show` command again, we will see the following output.
@@ -48,5 +48,32 @@ INFO:ctl:Switch sw1
    3 veth5
 ```
 
+Now, let's specify the `table_based_simple` policy to the switch.
 
+``` bash
+$ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd="set-policy sw1 netasm.examples.netasm.controller_assisted.table_based_simple"
+```
 
+> Note: we used the `set-policy` option for specifying the policy to the switch. However, `set-policy` also requires the switch name that you want to set the policy for. In our case, it was `sw1`. You can find the name of your switch using the `show` command, above.
+
+Running `show` command this time we show the current policy installed on the switch.
+
+``` bash
+INFO:ctl:Switch sw1 (netasm.examples.netasm.controller_assisted.table_based_simple)
+   1 veth1
+   2 veth3
+   3 veth5
+```
+
+Once, the switch is setup and policy is installed, we have to install flow rules to actually enable the packets to pass through the switch. We will do this using the `add-table-entry` option provided by the `ctl` utility.
+
+Let's install the following rule. 
+
+* `00:00:00:00:00:01 --> port 2 # forward all traffic from ethernet source 00:00:00:00:00:01 to port 2`
+
+``` bash
+$ ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-table-entry sw1 match_table 0 {'eth_src':(0x000000000001,0xFFFFFFFFFFFF)}"
+$ ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-table-entry sw1 params_table 0 {'outport_bitmap':2}"
+```
+
+> Note: outport is a bitmap, so, specifying the value 2 actually means 10 (in bits). Where bit:1, if set, send a packet to port 2. Also, when writing flow rules like this `{'eth_src':(0x000000000001,0xFFFFFFFFFFFF)}`, there shouldn't be any space in there, otherwise, it will cause an error.
