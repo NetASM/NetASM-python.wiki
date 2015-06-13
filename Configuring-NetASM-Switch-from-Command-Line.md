@@ -69,7 +69,7 @@ Once, the switch is setup and policy is installed, we have to install flow rules
 
 Let's install the following rule. 
 
-* `00:00:00:00:00:01 --> port 2 # forward all traffic from ethernet source MAC 00:00:00:00:00:01 to port 2`
+* `00:00:00:00:00:01 --> port 2 # forward all traffic from ethernet source MAC (00:00:00:00:00:01) to port 2`
 
 ``` bash
 $ ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-table-entry sw1 match_table 0 {'eth_src':(0x000000000001,0xFFFFFFFFFFFF)}"
