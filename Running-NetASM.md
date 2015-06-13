@@ -78,4 +78,4 @@ cd ~/netasm/tools
 sudo ./veth_teardown.sh 3
 ```
 
-### Next: []()
+### Next: [Configuring NetASM Switch from Command Line](Configuring-NetASM-Switch-from-Command-Line)
