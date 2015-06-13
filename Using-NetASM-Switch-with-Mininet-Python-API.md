@@ -41,8 +41,8 @@ You can find the actual code, [here](https://github.com/NetASM/NetASM-python/blo
 Let's run this program.
 
 ``` bash
-cd ~/netasm/netasm/examples/back_ends/soft_switch/mininet
-sudopy python standalone_single_switch.py
+$ cd ~/netasm/netasm/examples/back_ends/soft_switch/mininet
+$ sudopy python standalone_single_switch.py
 ```
 
 This will start Mininet.
@@ -66,7 +66,7 @@ sudopy python /home/vagrant/pox/pox.py --no-openflow netasm.back_ends.soft_switc
 However, it will halt at one point asking you to run a python script for launching NetASM datapath in another terminal, as shown above. 
 
 ``` bash
-sudopy python /home/vagrant/pox/pox.py --no-openflow netasm.back_ends.soft_switch.datapath --standalone --address=127.0.0.1 --port=6633 --dpid=0000000000000001 --policy=netasm.examples.netasm.standalone.hub --ports=s1-eth1,s1-eth2 --ctl_port=7791
+$ sudopy python /home/vagrant/pox/pox.py --no-openflow netasm.back_ends.soft_switch.datapath --standalone --address=127.0.0.1 --port=6633 --dpid=0000000000000001 --policy=netasm.examples.netasm.standalone.hub --ports=s1-eth1,s1-eth2 --ctl_port=7791
 ```
 
 After running this, go back to previous terminal where Mininet was running and press Enter. This will resume Mininet which, after setting up the virtual network, will run `net.pingAll()` and terminate.
