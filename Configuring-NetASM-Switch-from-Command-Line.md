@@ -5,7 +5,7 @@ Now, we we will learn how to configure a NetASM Switch using a command line util
 * Adding/Deleting/Querying switch ports
 * Adding/Deleting/Querying entries from a table (if present in the specified policy)
 
-Complete list of options is provided in the Appendix, below.
+Complete list of options is provided [here](Command-Line-Utility-(CTL)).
 
 This time we will use a new policy (or NetASM program) called [`table_based_simple`](https://github.com/NetASM/NetASM-python/blob/master/netasm/examples/netasm/controller_assisted/table_based_simple.py). It's a very cutdown version of OpenFlow 1.0. This policy has two tables called `match` and `params`. `match` table is used to match against a single Ethernet filed (`eth_src`). The `params` table is used to read the parameters. In this case, we only have one parameter to read in order to decide which port to send the packet to (i.e., `outport_bitmap`). 
 
