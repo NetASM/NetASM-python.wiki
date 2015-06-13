@@ -33,10 +33,12 @@ INFO:ctl:Switch sw1
 Now, assign ports to the switch. Before running the following command, make sure that you have created the given virtual ethernet pairs. You can find information on how to set these up, [here](Running-NetASM).
 
 ``` bash
-$ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port veth1"
-$ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port veth3"
-$ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port veth5"
+$ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port sw1 veth1"
+$ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port sw1 veth3"
+$ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd="add-port sw1 veth5"
 ```
+
+> Note: we used the `add-port` option for adding a port to the switch. However, `add-port` also requires the switch name that you want to add the port to. In our case, it is `sw1`. You can find the name for your switch using the `show` command, above.
 
 If we run the `show` command again, we will see the following output.
 
@@ -53,8 +55,6 @@ Now, let's specify the `table_based_simple` policy to the switch.
 ``` bash
 $ sudopy ./pox/pox.py --no-openflow datapaths.ctl --cmd="set-policy sw1 netasm.examples.netasm.controller_assisted.table_based_simple"
 ```
-
-> Note: we used the `set-policy` option for specifying the policy to the switch. However, `set-policy` also requires the switch name that you want to set the policy for. In our case, it was `sw1`. You can find the name of your switch using the `show` command, above.
 
 Running `show` command again, will show the current policy installed on the switch.
 
