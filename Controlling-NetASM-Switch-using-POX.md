@@ -17,9 +17,9 @@ def _handle_VendorIn(event):
     in_msg = InMessage(event.ofp)
 
     if in_msg.is_query_table_entry:
-        print in_msg.table_name, in_msg.table_index, in_msg.table_entry
+        print "Query Table Entry: %s %s %s" % (in_msg.table_name, in_msg.table_index, in_msg.table_entry)
     elif in_msg.is_query_table_list:
-        print in_msg.table_list
+        print "Query Table List: %s" % (in_msg.table_list, )
 
 
 def _handle_ConnectionUp(event):
@@ -103,6 +103,72 @@ The results of the query are received back as a `VendorIn` event. We have regist
     in_msg = InMessage(event.ofp)
 
     if in_msg.is_query_table_entry:
-        print in_msg.table_name, in_msg.table_index, in_msg.table_entry
+        print "Query Table Entry: %s %s %s" % (in_msg.table_name, in_msg.table_index, in_msg.table_entry)
 ```
 
+### Testing with Mininet
+We will now test our pox controller application using Mininet. We will create a single switch topology using the NetASM switch. To do so, we run the following command.
+
+``` bash
+$ sudopy ~/netasm/netasm/examples/back_ends/soft_switch/mininet/single_switch.py --cli --ports=2
+```
+
+We should see the following output.
+
+``` bash
+*** Creating network
+*** Adding controller
+Unable to contact the remote controller at 127.0.0.1:6633
+*** Adding hosts:
+h1 h2 
+*** Adding switches:
+s1 
+*** Adding links:
+(h1, s1) (h2, s1) 
+*** Configuring hosts
+h1 h2 
+*** Run this command in a separate terminal then press Enter!
+sudopy python /home/vagrant/pox/pox.py --no-openflow netasm.back_ends.soft_switch.datapath --address=127.0.0.1 --port=6633 --dpid=0000000000000001 --policy= --ports=s1-eth1,s1-eth2 --ctl_port=7791
+```
+
+Mininet is waiting for us to run the above command in a new terminal and then press Enter. 
+
+In a new terminal, run this command. This will start the NetASM datapath.
+
+``` bash
+$ sudopy python /home/vagrant/pox/pox.py --no-openflow netasm.back_ends.soft_switch.datapath --address=127.0.0.1 --port=6633 --dpid=0000000000000001 --policy= --ports=s1-eth1,s1-eth2 --ctl_port=7791
+```
+
+NetASM datapath is now waiting for a controller to connect with. 
+
+Go back to the Mininet terminal and press Enter. 
+
+We will now run the POX controller with our application. Open up a new terminal and run the following command.
+
+``` bash
+$ sudopy ./pox/pox.py netasm.examples.controllers.pox.table_based_pass_through
+```
+
+Upon connection with the NetASM switch, we should see the following output.
+
+``` bash
+POX 0.2.0 (carp) / Copyright 2011-2013 James McCauley, et al.
+INFO:.home.vagrant.netasm.netasm.examples.controllers.pox.table_based_pass_through:netasm.examples.netasm.controller_assisted.table_based_simple (pass through) running.
+INFO:core:POX 0.2.0 (carp) is up.
+INFO:openflow.of_01:[00-00-00-00-00-01 1] connected
+INFO:.home.vagrant.netasm.netasm.examples.controllers.pox.table_based_pass_through:netasm.examples.netasm.controller_assisted.table_based_simple (pass through) for 00-00-00-00-00-01
+Query Table Entry: match_table 0 {'eth_src': {'mask': 281474976710655, 'value': (1, 48)}}
+Query Table Entry: params_table 0 {'outport_bitmap': {'value': (2, 2)}}
+Query Table Entry: match_table 1 {'eth_src': {'mask': 281474976710655, 'value': (2, 48)}}
+Query Table Entry: params_table 1 {'outport_bitmap': {'value': (1, 2)}}
+Query Table List: ['match_table', 'params_table']
+```
+
+Now go back to the Mininet terminal, and run `pingall`. It should be able to complete the pings and we should see the following output.
+
+``` bash
+*** Ping: testing ping reachability
+h1 -> h2 
+h2 -> h1 
+*** Results: 0% dropped (2/2 received)
+```
