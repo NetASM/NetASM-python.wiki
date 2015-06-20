@@ -22,7 +22,7 @@ NetASM is analogous to an x86 or MIPS-like instructions set.  However, unlike up
 
 ### Additional Documentation
 
-* [Building the NetASM VM](Building-the-NetASM-VM)
+* [Installing NetASM](Installing-NetASM)
 * [Command Line Utility (CTL)](Command-Line-Utility-(CTL))
 
 ## Contact Information
