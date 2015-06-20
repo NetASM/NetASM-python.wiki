@@ -1,4 +1,4 @@
-In previous examples, we used a CLI or Mininet python API for specifying policies and installing flow rules in the NetASM switch. This time we will see how to do this using a POX controller. To enable POX to communicate with our switch, we have used the OpenFlow vendor extensions. The supported APIs are listed in the [`api.py`](https://github.com/NetASM/NetASM-python/blob/master/netasm/back_ends/soft_switch/api.py) file.
+In previous examples, we used CLI or Mininet python API for specifying policies and installing flow rules in the NetASM switch. This time we will see how to do this using a POX controller. To enable POX to communicate with our switch, we have used the OpenFlow vendor extensions. The supported APIs are listed in the [`api.py`](https://github.com/NetASM/NetASM-python/blob/master/netasm/back_ends/soft_switch/api.py) file.
 
 Here's an example of a simple table-based pass-through application written in POX, [code](https://github.com/NetASM/NetASM-python/blob/master/netasm/examples/controllers/pox/table_based_pass_through.py).
 
