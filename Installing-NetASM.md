@@ -16,9 +16,8 @@ $ vagrant ssh
 
 For more information on how to use `vagrant`, visit https://docs.vagrantup.com.
 
-### OR
 
-## Manual Installation (Virtual Machine or Native Install)
+## Manual Installation 
 
 Instructions for creating a NetASM VM using VirtualBox
 
