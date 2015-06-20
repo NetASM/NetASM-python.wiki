@@ -1,4 +1,4 @@
-## Installing a NetASM Virtual Machine with Vagrant
+## Installing a NetASM Virtual Machine
 
 You can use `vagrant` to quickly spin up a VM. [`Vagrantfile`](https://github.com/NetASM/NetASM-python/blob/master/Vagrantfile) and [provision scripts](https://github.com/NetASM/NetASM-python/tree/master/setup) are provided in the Github repository.
 
