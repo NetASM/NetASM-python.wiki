@@ -1,4 +1,4 @@
-## Running VM using Vagrant
+## Installing a NetASM Virtual Machine with Vagrant
 
 You can use `vagrant` to quickly spin up a VM. [`Vagrantfile`](https://github.com/NetASM/NetASM-python/blob/master/Vagrantfile) and [provision scripts](https://github.com/NetASM/NetASM-python/tree/master/setup) are provided in the Github repository.
 
@@ -18,7 +18,7 @@ For more information on how to use `vagrant`, visit https://docs.vagrantup.com.
 
 ### OR
 
-## Manually setting up the VM
+## Manual Installation (Virtual Machine or Native Install)
 
 Instructions for creating a NetASM VM using VirtualBox
 
