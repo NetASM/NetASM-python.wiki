@@ -265,7 +265,7 @@ The code listing above describes a switch layout that implements such a learning
         * We perform a lookup for the Ethernet destination address using the LKt instruction on the `eth_match_table` to see if there is a match. If a match is found, we read the corresponding output port from the `eth_params_table`, otherwise, we flood the packet. We then jump to the learning process.
         * We again perform a lookup on the `eth_match_table`, this time for the Ethernet source address. If a match is found, we write the input port for the current packet in the `eth_params_table` using the `STt` instruction, otherwise, we add the Ethernet source address and the input port at the `index` value in the `eth_match_table` and `eth_params_table`, respectively. After that we increment the `index` value and store it in the `index_table`. If the `eth_match_table` is full, we reset the `index` value to 0.
 
-> Note: we have used the `ATM` execution mode for grouping instructions for Ethernet lookup and learning process as they are operating on shared state (i.e., `eth_match_table` and `eth_params_table`). Otherwise, the default `SEQ` mode will cause conflicts and will corrupt the data.
+> Note: we have used the `ATM` execution mode for grouping instructions for Ethernet lookup and learning processes as they are operating on shared state (i.e., `eth_match_table` and `eth_params_table`). Otherwise, the default `SEQ` mode will cause conflicts and will corrupt the data.
 
 ##### Previous: [Controlling NetASM Switch using POX](Controlling-NetASM-Switch-using-POX) / Next: [NetASM Instruction Set](NetASM-Instruction-Set)
 
