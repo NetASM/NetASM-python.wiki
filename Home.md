@@ -18,7 +18,7 @@ NetASM is analogous to an x86 or MIPS-like instructions set.  However, unlike up
 * [Using NetASM Switch with Mininet Python API](Using-NetASM-Switch-with-Mininet-Python-API)
 * [Controlling NetASM Switch using POX](Controlling-NetASM-Switch-using-POX)
 * [Understanding NetASM](Understanding-NetASM)
-* [NetASM Instruction Set]() (will be updated shortly)
+* [NetASM Instruction Set](NetASM-Instruction-Set)
 
 ### Additional Documentation
 
