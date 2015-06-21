@@ -97,7 +97,7 @@ After the tables have been populated, for sanity check, we query the tables to r
     event.connection.send(msg)
 ```
 
-The results of the query are received back as a `VendorIn` event. We have registered the `_handle_VendorIn()` function for processing these events. Inside this function, we create an `InMessage` object using the `event.ofp` argument. We then check if the message is a query message (e.g., `is_query_table_entry`), if so, we print the results.
+The results of the query are received back as a `VendorIn` event. We have registered the `_handle_VendorIn()` function for processing these events. Inside this function, we create an `InMessage()` object using the `event.ofp` argument. We then check if the message is a query message (e.g., `is_query_table_entry`), if so, we print the results.
 
 ``` python
     in_msg = InMessage(event.ofp)
@@ -107,7 +107,7 @@ The results of the query are received back as a `VendorIn` event. We have regist
 ```
 
 ### Testing with Mininet
-We will now test our pox controller application using Mininet. We will create a single switch topology using the NetASM switch. To do so, we run the following command.
+We will now test our POX controller application using Mininet. We will create a single switch topology using the NetASM switch. To do so, we run the following command.
 
 ``` bash
 $ sudopy ~/netasm/netasm/examples/back_ends/soft_switch/mininet/single_switch.py --cli --ports=2
