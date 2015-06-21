@@ -38,7 +38,7 @@ The `code` shown in the latter half of the program above, is a tuple consisting 
 
 ## Understanding with Learning Switch Example
 
-Now let’s take a look at a relatively more complex example, a stateful MAC learning switch. (“Stateful” indicates that the state elements i.e., tables, are updated locally by the switch without the intervention of the remote controller.) The listing below shows the program for the stateful MAC learning example written in NetASM. 
+Now let’s take a look at a relatively more complex example, a stateful MAC learning switch. (“Stateful” indicates that the state elements i.e., tables, are updated locally by the switch without the intervention of the remote controller.) The code listing below shows the program for the stateful MAC learning example written in NetASM. 
 
 ``` python
 from netasm.netasm.core import *
@@ -253,14 +253,19 @@ def main():
     return Policy(decls, code)
 ```
 
-Recall that in a learning switch, the destination Ethernet address of the incoming packet is matched against the Ethernet table that is populated with the source Ethernet addresses that the switch has already seen. If the destination address of the packet is in the table, the switch updates the packet header with the corresponding output port from the Outport table, otherwise, it floods the packet on all output ports except the incoming one. Ethernet and Outport tables are then updated with the source Ethernet address and input port of the incoming packet.
+Recall that in a learning switch, the destination Ethernet address of the incoming packet is matched against the Ethernet table, populated with source Ethernet addresses the switch has already seen. If the destination address of the packet is in the table, the switch updates the packet header with the corresponding output port from the Outport table, otherwise, it floods the packet. Ethernet and Outport tables are then updated with the source Ethernet address and input port of the incoming packet.
 
 The code listing above describes a switch layout that implements such a learning switch.
 
+* First, we create three tables: `eth_match_table` (for storing Ethernet addresses), `eth_params_table` (for storing output port for a given Ethernet address), and `index_table` with one row. You can think of the `index_table` as a register for maintaining the running `eth_` table index. `eth_match_table` is of type `CAM` and has one field `eth_addr` for performing an exact or binary match.
 
-* First, we create three tables: `eth_match_table` (for storing Ethernet addresses), `eth_params_table` (for storing output port for a given Ethernet address), and `index_table` with one row. You can think of the `index_table` as a register for for maintaining the running `eth_` table index. `eth_match_table` is of type `CAM` and has one field `eth_addr` for performing an exact or binary match.
+* Second, we write instructions to implement the learning switch. 
+   * In the first half of the instructions, we parse the packet. First we add fields that we need for packet processing (i.e., Ethernet header fields) using the `ADD` instruction. Then we load these header fields with the content from the packet using the `LD` instruction.
+   * In the second half, we perform Ethernet lookup and learning. 
+        * We perform a lookup for the Ethernet destination address using the LKt instruction on the `eth_match_table` to see if there is a match. If a match is found, we read the corresponding output port from the `eth_params_table`, otherwise, we flood the packet. We then jump to the learning process.
+        * We again perform a lookup on the `eth_match_table`, this time for the Ethernet source address. If a match is found, we write the input port for the current packet in the `eth_params_table` using the `STt` instruction, otherwise, we add the Ethernet source address and the input port at the `index` value in the `eth_match_table` and `eth_params_table`, respectively. After that we increment the `index` value and store it in the `index_table`. If the `eth_match_table` is full, we reset the `index` value to 0.
 
-* 
+> Note: we have used the `ATM` execution mode for grouping instructions for Ethernet lookup and learning process as they are operating on shared state (i.e., `eth_match_table` and `eth_params_table`). Otherwise, the default `SEQ` mode will cause conflicts and will corrupt the data.
 
 
 
