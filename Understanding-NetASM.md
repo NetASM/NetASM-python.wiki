@@ -1,6 +1,6 @@
 ## Understanding with HUB Example
 
-Let’s take a look at the Hub example in detail.
+Let’s take a look at the [Hub](https://github.com/NetASM/NetASM-python/blob/master/netasm/examples/netasm/standalone/hub.py) example in detail.
 
 The listing below shows the program for the Hub example written in NetASM.
 
@@ -38,7 +38,7 @@ The `code` shown in the latter half of the program above, is a tuple consisting 
 
 ## Understanding with Learning Switch Example
 
-Now let’s take a look at a relatively more complex example, a stateful MAC learning switch. (“Stateful” indicates that the state elements i.e., tables, are updated locally by the switch without the intervention of the remote controller.) The code listing below shows the program for the stateful MAC learning example written in NetASM. 
+Now let’s take a look at a relatively more complex example, a stateful [learning switch](https://github.com/NetASM/NetASM-python/blob/master/netasm/examples/netasm/standalone/learning_switch.py). (“Stateful” indicates that the state elements i.e., tables, are updated locally by the switch without the intervention of the remote controller.) The code listing below shows the program for the stateful learning example written in NetASM. 
 
 ``` python
 from netasm.netasm.core import *
